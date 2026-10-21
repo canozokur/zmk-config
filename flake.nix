@@ -73,11 +73,15 @@
                 exit 1
               fi
 
+              mkdir -p firmware
+
               for side in "''${targets[@]}"; do
                 echo "==> Building piantor_pro_bt_''${side}"
                 west build -s zmk/app -d "build/''${side}" -b "piantor_pro_bt_''${side}" -- \
                   -DSHIELD=nice_view -DZMK_CONFIG="$PWD/config"
-                echo "==> Firmware: build/''${side}/zephyr/zmk.uf2"
+                # Copy out of the west build tree so both halves sit side by side in firmware/.
+                cp "build/''${side}/zephyr/zmk.uf2" "firmware/''${side}.uf2"
+                echo "==> Firmware: firmware/''${side}.uf2"
               done
             '';
           };
@@ -120,7 +124,7 @@
               echo "Build firmware (same args as CI):"
               echo "  build-fw [left|right|both]"
               echo
-              echo "Firmware lands in build/{left,right}/zephyr/zmk.uf2"
+              echo "Firmware lands in firmware/ as left.uf2 and right.uf2"
             '';
           };
         };
