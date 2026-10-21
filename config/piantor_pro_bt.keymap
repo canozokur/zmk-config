@@ -18,7 +18,7 @@
       compatible = "zmk,combos";
         combo_wm_layer {
             timeout-ms = <50>;
-            key-positions = <19 20>;
+            key-positions = <30 31>;
             bindings = <&mo 3>;
         };
         combo_sym_layer_left {
