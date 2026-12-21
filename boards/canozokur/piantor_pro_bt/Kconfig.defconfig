@@ -13,24 +13,15 @@ endif # BOARD_PIANTOR_PRO_BT_LEFT
 
 if BOARD_PIANTOR_PRO_BT_LEFT || BOARD_PIANTOR_PRO_BT_RIGHT
 
-config BOARD
-    default "piantor_pro_bt"
-
 config ZMK_SPLIT
     default y
 
 if USB
 
-config USB_NRFX
-	default y
-
 config USB_DEVICE_STACK
 	default y
 
 endif # USB
-
-config BT_CTLR
-	default BT
 
 config I2C
 	default y
